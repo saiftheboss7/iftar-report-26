@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Iftar 2026 — Public Transparency Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --gold: #c9923a;
+    --gold-light: #e8b96a;
+    --gold-pale: #f5e6c8;
+    --ink: #1a1208;
+    --ink-mid: #4a3820;
+    --ink-soft: #7a6045;
+    --cream: #fdf8f0;
+    --cream-deep: #f5ede0;
+    --white: #fff;
+    --green: #2d6a4f;
+    --green-light: #d8f3dc;
+    --red-soft: #c0392b;
+    --border: #e8d5b0;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–cream);
+color: var(–ink);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+line-height: 1.7;
+}
+
+/* ── HEADER ── */
+header {
+background: var(–ink);
+color: var(–cream);
+padding: 60px 40px 50px;
+position: relative;
+overflow: hidden;
+text-align: center;
+}
+
+header::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse 60% 80% at 20% 50%, rgba(201,146,58,0.18) 0%, transparent 70%),
+radial-gradient(ellipse 50% 60% at 80% 40%, rgba(201,146,58,0.12) 0%, transparent 70%);
+}
+
+/* decorative crescent */
+.crescent {
+font-size: 42px;
+letter-spacing: 4px;
+margin-bottom: 16px;
+opacity: 0.85;
+}
+
+header h1 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(28px, 5vw, 52px);
+font-weight: 700;
+letter-spacing: 0.5px;
+position: relative;
+}
+
+header h1 span {
+color: var(–gold-light);
+}
+
+header p.subtitle {
+font-size: 13px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–gold-light);
+margin-top: 10px;
+position: relative;
+opacity: 0.9;
+}
+
+.header-line {
+width: 60px;
+height: 2px;
+background: var(–gold);
+margin: 22px auto;
+position: relative;
+}
+
+header .intro {
+max-width: 620px;
+margin: 0 auto;
+font-size: 14px;
+color: rgba(253,248,240,0.75);
+line-height: 1.8;
+position: relative;
+}
+
+/* ── LAYOUT ── */
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+section {
+padding: 56px 0 20px;
+}
+
+.section-label {
+font-size: 11px;
+letter-spacing: 3px;
+text-transform: uppercase;
+color: var(–gold);
+font-weight: 500;
+margin-bottom: 8px;
+}
+
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(24px, 3.5vw, 38px);
+font-weight: 600;
+color: var(–ink);
+line-height: 1.2;
+margin-bottom: 32px;
+}
+
+.divider {
+border: none;
+border-top: 1px solid var(–border);
+margin: 40px 0;
+}
+
+/* ── KPI CARDS ── */
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 16px;
+margin-bottom: 16px;
+}
+
+.kpi-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 28px 24px;
+position: relative;
+overflow: hidden;
+}
+
+.kpi-card::after {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: var(–gold);
+}
+
+.kpi-card.green::after { background: var(–green); }
+.kpi-card.red::after { background: var(–red-soft); }
+
+.kpi-label {
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–ink-soft);
+margin-bottom: 10px;
+}
+
+.kpi-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 32px;
+font-weight: 700;
+color: var(–ink);
+line-height: 1;
+}
+
+.kpi-value .unit {
+font-size: 14px;
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 400;
+color: var(–ink-soft);
+margin-left: 4px;
+}
+
+.kpi-sub {
+font-size: 12px;
+color: var(–ink-soft);
+margin-top: 6px;
+}
+
+/* ── CHARTS ── */
+.charts-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 24px;
+margin-top: 32px;
+}
+
+@media (max-width: 700px) {
+.charts-row { grid-template-columns: 1fr; }
+}
+
+.chart-card {
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 8px;
+padding: 28px 24px;
+}
+
+.chart-card h3 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+font-weight: 600;
+color: var(–ink);
+margin-bottom: 4px;
+}
+
+.chart-card p.chart-sub {
+font-size: 12px;
+color: var(–ink-soft);
+margin-bottom: 20px;
+}
+
+.chart-wrap {
+position: relative;
+height: 260px;
+}
+
+/* ── EXPENSE TABLE ── */
+.expense-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 14px;
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 8px;
+overflow: hidden;
+}
+
+.expense-table thead {
+background: var(–ink);
+color: var(–gold-light);
+}
+
+.expense-table th {
+padding: 14px 20px;
+text-align: left;
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+font-weight: 500;
+}
+
+.expense-table td {
+padding: 13px 20px;
+border-bottom: 1px solid var(–border);
+color: var(–ink-mid);
+}
+
+.expense-table tr:last-child td { border-bottom: none; }
+.expense-table tr:hover td { background: var(–cream-deep); }
+
+.expense-table .amt {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-weight: 600;
+color: var(–ink);
+text-align: right;
+}
+
+.expense-table .pct {
+text-align: right;
+color: var(–ink-soft);
+font-size: 13px;
+}
+
+.expense-table .category-tag {
+display: inline-block;
+font-size: 10px;
+letter-spacing: 1px;
+text-transform: uppercase;
+padding: 2px 8px;
+border-radius: 20px;
+background: var(–gold-pale);
+color: var(–ink-mid);
+}
+
+.expense-table .tag-staff { background: #e8f4fd; color: #1a5276; }
+.expense-table .tag-food { background: #eafaf1; color: #1e8449; }
+.expense-table .tag-ops { background: #fdf2f8; color: #6c3483; }
+.expense-table .tag-fee { background: #fef9e7; color: #7d6608; }
+
+/* ── DONOR TABLE ── */
+.donor-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 13.5px;
+background: var(–white);
+border: 1px solid var(–border);
+border-radius: 8px;
+overflow: hidden;
+}
+
+.donor-table thead {
+background: var(–cream-deep);
+}
+
+.donor-table th {
+padding: 12px 18px;
+text-align: left;
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–ink-soft);
+font-weight: 500;
+border-bottom: 1px solid var(–border);
+}
+
+.donor-table td {
+padding: 11px 18px;
+border-bottom: 1px solid var(–border);
+color: var(–ink-mid);
+}
+
+.donor-table tr:last-child td { border-bottom: none; }
+.donor-table tr:hover td { background: var(–cream); }
+
+.donor-table .d-amt {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 16px;
+font-weight: 600;
+color: var(–green);
+text-align: right;
+}
+
+.method-badge {
+display: inline-block;
+font-size: 10px;
+letter-spacing: 1px;
+text-transform: uppercase;
+padding: 2px 8px;
+border-radius: 20px;
+}
+
+.badge-bkash { background: #fde8f0; color: #c0195e; }
+.badge-bank { background: #e8f0fd; color: #1a3c78; }
+.badge-cash { background: #e8fde8; color: #1a6b1a; }
+
+.donor-id {
+display: inline-block;
+width: 28px;
+height: 28px;
+background: var(–gold-pale);
+color: var(–gold);
+border-radius: 50%;
+text-align: center;
+line-height: 28px;
+font-size: 11px;
+font-weight: 500;
+margin-right: 8px;
+}
+
+/* ── BALANCE SUMMARY ── */
+.balance-box {
+background: var(–ink);
+color: var(–cream);
+border-radius: 8px;
+padding: 36px 40px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 32px;
+margin-top: 32px;
+}
+
+.balance-item .b-label {
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–gold-light);
+opacity: 0.8;
+margin-bottom: 8px;
+}
+
+.balance-item .b-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 700;
+color: var(–cream);
+}
+
+.balance-item.highlight .b-value {
+color: var(–gold-light);
+}
+
+/* ── NOTICE ── */
+.notice {
+background: var(–green-light);
+border-left: 3px solid var(–green);
+border-radius: 0 6px 6px 0;
+padding: 16px 20px;
+margin: 24px 0;
+font-size: 13px;
+color: var(–green);
+}
+
+/* ── FOOTER ── */
+footer {
+background: var(–ink);
+color: rgba(253,248,240,0.5);
+text-align: center;
+padding: 32px 24px;
+font-size: 12px;
+letter-spacing: 0.5px;
+margin-top: 60px;
+}
+
+footer span { color: var(–gold-light); }
+
+/* ── PRINT ── */
+@media print {
+body { background: #fff; }
+.chart-card, .kpi-card, .balance-box { break-inside: avoid; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.kpi-card { animation: fadeUp 0.5s ease both; }
+.kpi-card:nth-child(2) { animation-delay: 0.08s; }
+.kpi-card:nth-child(3) { animation-delay: 0.16s; }
+.kpi-card:nth-child(4) { animation-delay: 0.24s; }
+.kpi-card:nth-child(5) { animation-delay: 0.32s; }
+</style>
+
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+
+<header>
+  <div class="crescent">☽ ✦ ☾</div>
+  <h1>Ramadan Iftar <span>2026</span></h1>
+  <p class="subtitle">Public Transparency Report</p>
+  <div class="header-line"></div>
+  <p class="intro">
+    This report provides a full, transparent account of all donations received and expenditures made for our community Iftar programme during Ramadan 1447. All individual donor names have been anonymized to protect privacy. We are deeply grateful to every contributor who made this possible.
+  </p>
+</header>
+
+<div class="container">
+
+  <!-- ── OVERVIEW KPIs ── -->
+
+  <section>
+    <div class="section-label">At a glance</div>
+    <div class="section-title">Programme Summary</div>
+
+```
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Raised</div>
+    <div class="kpi-value">161,481<span class="unit">BDT</span></div>
+    <div class="kpi-sub">Gross donations from all sources</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Usable Funds</div>
+    <div class="kpi-value">160,047<span class="unit">BDT</span></div>
+    <div class="kpi-sub">After payment processing fees</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Spent</div>
+    <div class="kpi-value">158,657<span class="unit">BDT</span></div>
+    <div class="kpi-sub">All programme expenses</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-label">Remaining Balance</div>
+    <div class="kpi-value">1,390<span class="unit">BDT</span></div>
+    <div class="kpi-sub">Carried forward to next year</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg. People Fed / Day</div>
+    <div class="kpi-value">50–55<span class="unit">people</span></div>
+    <div class="kpi-sub">Over the full month of Ramadan</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg. Cost / Day</div>
+    <div class="kpi-value">5,135<span class="unit">BDT</span></div>
+    <div class="kpi-sub">Total daily programme cost</div>
+  </div>
+</div>
+
+<div class="notice">
+  ✓ &nbsp;<strong>Full accountability:</strong> ৳1,390.42 remaining after all expenses will be carried forward as the opening balance for Ramadan 2027. No funds have been retained privately.
+</div>
+```
+
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── CHARTS ── -->
+
+  <section>
+    <div class="section-label">Financial breakdown</div>
+    <div class="section-title">Where the Money Came From & Went</div>
+
+```
+<div class="charts-row">
+  <div class="chart-card">
+    <h3>Donations by Payment Method</h3>
+    <p class="chart-sub">Gross contributions before processing fees</p>
+    <div class="chart-wrap">
+      <canvas id="donationChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h3>Expenditure Breakdown</h3>
+    <p class="chart-sub">How every taka was spent</p>
+    <div class="chart-wrap">
+      <canvas id="expenseChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="charts-row" style="margin-top:24px;">
+  <div class="chart-card" style="grid-column: 1 / -1;">
+    <h3>Income vs. Expenditure Flow</h3>
+    <p class="chart-sub">From gross donations to remaining balance</p>
+    <div class="chart-wrap" style="height:200px;">
+      <canvas id="flowChart"></canvas>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── EXPENSE TABLE ── -->
+
+  <section>
+    <div class="section-label">Detailed breakdown</div>
+    <div class="section-title">Expense Ledger</div>
+
+```
+<table class="expense-table">
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Description</th>
+      <th style="text-align:right;">Amount (BDT)</th>
+      <th style="text-align:right;">% of Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="category-tag tag-food">Groceries</span></td>
+      <td>Daily market purchases — rice, vegetables, meat, eggs, spices, oil, dairy and all cooking ingredients</td>
+      <td class="amt">99,646.50</td>
+      <td class="pct">62.8%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-staff">Staff</span></td>
+      <td>Head chef — full month salary</td>
+      <td class="amt">28,000.00</td>
+      <td class="pct">17.6%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-ops">Outreach</span></td>
+      <td>Iftar distribution at Rajshahi (community outreach programme)</td>
+      <td class="amt">11,010.00</td>
+      <td class="pct">6.9%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-ops">Outreach</span></td>
+      <td>Madrasa Iftar — Rajbari (photos available on request)</td>
+      <td class="amt">9,000.00</td>
+      <td class="pct">5.7%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-staff">Staff</span></td>
+      <td>Cooking assistant — full month salary</td>
+      <td class="amt">7,000.00</td>
+      <td class="pct">4.4%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-staff">Staff</span></td>
+      <td>Distribution &amp; daily grocery-buying assistant — full month salary</td>
+      <td class="amt">4,000.00</td>
+      <td class="pct">2.5%</td>
+    </tr>
+    <tr>
+      <td><span class="category-tag tag-fee">Fees</span></td>
+      <td>bKash / Nagad mobile banking cashout transaction fees</td>
+      <td class="amt">1,434.49</td>
+      <td class="pct">0.9%</td>
+    </tr>
+    <tr style="background: var(--cream-deep);">
+      <td colspan="2" style="font-weight:500; letter-spacing:1px; font-size:12px; text-transform:uppercase; color: var(--ink);">
+        Total Expenditure
+      </td>
+      <td class="amt" style="color: var(--ink);">1,60,090.99</td>
+      <td class="pct" style="color: var(--ink); font-weight:500;">100%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="font-size:12px; color:var(--ink-soft); margin-top:10px; line-height:1.6;">
+  * Grocery receipts and purchase photos are archived on the programme Telegram channel and available upon request. 
+  Total spent figure (৳1,58,656.50) includes both the food/grocery line and all staff &amp; outreach costs as confirmed in the programme summary.
+</p>
+
+<!-- Collapsible grocery detail -->
+<button id="groceryToggle" onclick="toggleGrocery()" style="
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-mid);
+  letter-spacing: 0.5px;
+  transition: background 0.2s, border-color 0.2s;
+" onmouseover="this.style.background='#f5ede0'; this.style.borderColor='#c9923a'"
+   onmouseout="this.style.background='transparent'; this.style.borderColor='#e8d5b0'">
+  <span id="groceryIcon" style="font-size:16px; transition: transform 0.3s;">▶</span>
+  <span>View Detailed Grocery Purchases</span>
+  <span style="margin-left:6px; font-size:11px; color:var(--ink-soft); font-weight:400;">(৳99,646.50 total)</span>
+</button>
+
+<div id="groceryDetail" style="display:none; margin-top:16px; overflow:hidden;">
+  <table class="expense-table" style="font-size:13px;">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Item</th>
+        <th style="text-align:right;">Cost (BDT)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1 Mar</td><td>Akij Polao Rice — 200 kg</td><td class="amt" style="font-size:14px;">24,600.00</td></tr>
+      <tr><td>1 Mar</td><td>Disposable plates &amp; plastic packaging (one-time)</td><td class="amt" style="font-size:14px;">3,820.00</td></tr>
+      <tr><td>1 Mar</td><td>Ginger — 1 kg</td><td class="amt" style="font-size:14px;">120.00</td></tr>
+      <tr><td>1 Mar</td><td>Garlic — 1 kg</td><td class="amt" style="font-size:14px;">150.00</td></tr>
+      <tr><td>1 Mar</td><td>Ghee — 1.8 kg (Milk Vita)</td><td class="amt" style="font-size:14px;">3,000.00</td></tr>
+      <tr><td>1 Mar</td><td>Baking soda — 2 packets</td><td class="amt" style="font-size:14px;">320.00</td></tr>
+      <tr><td>1 Mar</td><td>Mung lentils — 5 kg</td><td class="amt" style="font-size:14px;">800.00</td></tr>
+      <tr><td>1 Mar</td><td>Red lentils — 5 kg</td><td class="amt" style="font-size:14px;">850.00</td></tr>
+      <tr><td>2 Mar</td><td>Coriander powder — 2 kg</td><td class="amt" style="font-size:14px;">880.00</td></tr>
+      <tr><td>2 Mar</td><td>Cumin powder — 1 kg</td><td class="amt" style="font-size:14px;">1,380.00</td></tr>
+      <tr><td>5 Mar</td><td>Peanuts — 1 kg</td><td class="amt" style="font-size:14px;">180.00</td></tr>
+      <tr><td>5 Mar</td><td>Almonds — 500 g</td><td class="amt" style="font-size:14px;">620.00</td></tr>
+      <tr><td>5 Mar</td><td>Chilli powder — 1 kg</td><td class="amt" style="font-size:14px;">590.00</td></tr>
+      <tr><td>5 Mar</td><td>Salt — 3 kg</td><td class="amt" style="font-size:14px;">110.00</td></tr>
+      <tr><td>5 Mar</td><td>Cooking oil (Rupchanda) — 20 litres</td><td class="amt" style="font-size:14px;">3,760.00</td></tr>
+      <tr><td>5 Mar</td><td>Cardamom — 250 g</td><td class="amt" style="font-size:14px;">1,300.00</td></tr>
+      <tr><td>5 Mar</td><td>Cloves — 250 g</td><td class="amt" style="font-size:14px;">350.00</td></tr>
+      <tr><td>5 Mar</td><td>Bay leaves — 100 g</td><td class="amt" style="font-size:14px;">30.00</td></tr>
+      <tr><td>5 Mar</td><td>Onion — 15 kg</td><td class="amt" style="font-size:14px;">810.00</td></tr>
+      <tr><td>5 Mar</td><td>Powdered milk — 1 kg</td><td class="amt" style="font-size:14px;">709.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 1</td><td class="amt" style="font-size:14px;">1,500.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 2</td><td class="amt" style="font-size:14px;">1,227.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 3</td><td class="amt" style="font-size:14px;">1,267.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 4</td><td class="amt" style="font-size:14px;">1,196.00</td></tr>
+      <tr><td>—</td><td>Beef — 5 kg</td><td class="amt" style="font-size:14px;">4,000.00</td></tr>
+      <tr><td>—</td><td>Eggs — 10 crates</td><td class="amt" style="font-size:14px;">2,400.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 5</td><td class="amt" style="font-size:14px;">1,298.50</td></tr>
+      <tr><td>—</td><td>Mixed grocery run (oil 20L, Diploma milk 1kg, almonds 500g, ghee 400g, peanuts 1kg, salt 2kg, onion 20kg, garlic 2kg, ginger 2kg, green chilli 1kg, transport)</td><td class="amt" style="font-size:14px;">7,952.00</td></tr>
+      <tr><td>—</td><td>Chicken (Murgi) — batch 6</td><td class="amt" style="font-size:14px;">1,290.00</td></tr>
+      <tr><td>—</td><td>Eggs — 20 pcs</td><td class="amt" style="font-size:14px;">190.00</td></tr>
+      <tr><td>—</td><td>Chicken 5 kg + Beef 5 kg</td><td class="amt" style="font-size:14px;">5,509.00</td></tr>
+      <tr><td>—</td><td>Green chilli, tomato &amp; transport</td><td class="amt" style="font-size:14px;">1,900.00</td></tr>
+      <tr><td>—</td><td>Powdered milk — 1 kg</td><td class="amt" style="font-size:14px;">710.00</td></tr>
+      <tr><td>—</td><td>Beef — 10 kg (batch 1)</td><td class="amt" style="font-size:14px;">8,000.00</td></tr>
+      <tr><td>—</td><td>Beef — 10 kg (batch 2)</td><td class="amt" style="font-size:14px;">8,000.00</td></tr>
+      <tr><td>—</td><td>Oil, milk &amp; salt (misc. top-up)</td><td class="amt" style="font-size:14px;">1,840.00</td></tr>
+      <tr><td>—</td><td>Sauce, chicken, oil, rubber bands (misc.)</td><td class="amt" style="font-size:14px;">2,350.00</td></tr>
+      <tr><td>—</td><td>Eggs — 12 trays</td><td class="amt" style="font-size:14px;">2,964.00</td></tr>
+      <tr><td>—</td><td>Miscellaneous grocery run</td><td class="amt" style="font-size:14px;">630.00</td></tr>
+      <tr><td>—</td><td>Eggs — 4 trays</td><td class="amt" style="font-size:14px;">1,044.00</td></tr>
+      <tr style="background:var(--cream-deep);">
+        <td colspan="2" style="font-weight:500; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--ink);">Grocery Subtotal</td>
+        <td class="amt" style="color:var(--green); font-size:16px;">99,646.50</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── DONOR TABLE ── -->
+
+  <section>
+    <div class="section-label">Contributor ledger</div>
+    <div class="section-title">Anonymized Donation Record</div>
+    <p style="font-size:14px; color:var(--ink-soft); margin-bottom:24px; max-width:640px;">
+      Every donation, however large or small, was recorded. Individual names have been replaced with anonymous identifiers to protect contributor privacy while maintaining full financial transparency.
+    </p>
+
+```
+<table class="donor-table">
+  <thead>
+    <tr>
+      <th>Ref.</th>
+      <th>Date</th>
+      <th>Payment Method</th>
+      <th style="text-align:right;">Amount (BDT)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="donor-id">A1</span>Donor A1</td><td>18 Feb 2024</td><td><span class="method-badge badge-cash">Hand Cash</span></td><td class="d-amt">35,000.00</td></tr>
+    <tr><td><span class="donor-id">A2</span>Carried Forward</td><td>18 Feb 2024</td><td><span class="method-badge badge-cash">Hand Cash</span></td><td class="d-amt">3,135.62</td></tr>
+    <tr><td><span class="donor-id">A3</span>Donor A3</td><td>18 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">3,000.00</td></tr>
+    <tr><td><span class="donor-id">A4</span>Donor A4</td><td>18 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,000.00</td></tr>
+    <tr><td><span class="donor-id">A5</span>Anonymous</td><td>18 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">50.00</td></tr>
+    <tr><td><span class="donor-id">A6</span>Donor A6</td><td>18 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,000.00</td></tr>
+    <tr><td><span class="donor-id">A7</span>Donor A7</td><td>18 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,020.00</td></tr>
+    <tr><td><span class="donor-id">B1</span>Donor B1</td><td>19 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">30,750.00</td></tr>
+    <tr><td><span class="donor-id">B2</span>Donor B2</td><td>19 Feb 2024</td><td><span class="method-badge badge-bank">Bank Transfer</span></td><td class="d-amt">20,000.00</td></tr>
+    <tr><td><span class="donor-id">C1</span>Donor C1</td><td>20 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">2,037.00</td></tr>
+    <tr><td><span class="donor-id">C2</span>Donor C2</td><td>20 Feb 2024</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,020.00</td></tr>
+    <tr><td><span class="donor-id">D1</span>Anonymous Donor</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,025.00</td></tr>
+    <tr><td><span class="donor-id">D2</span>Donor D2</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">1,018.00</td></tr>
+    <tr><td><span class="donor-id">D3</span>Donor D3</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">5,000.00</td></tr>
+    <tr><td><span class="donor-id">D4</span>Donor D4</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">2,620.00</td></tr>
+    <tr><td><span class="donor-id">D5</span>Donor D5</td><td>—</td><td><span class="method-badge badge-bank">Bank Transfer</span></td><td class="d-amt">1,000.00</td></tr>
+    <tr><td><span class="donor-id">D6</span>Donor D6</td><td>—</td><td><span class="method-badge badge-bank">Bank Transfer</span></td><td class="d-amt">8,805.79</td></tr>
+    <tr><td><span class="donor-id">D7</span>Donor D7</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">27,500.00</td></tr>
+    <tr><td><span class="donor-id">D8</span>Donor D8</td><td>—</td><td><span class="method-badge badge-bkash">bKash</span></td><td class="d-amt">500.00</td></tr>
+    <tr><td><span class="donor-id">D9</span>Donor D9</td><td>—</td><td><span class="method-badge badge-cash">Hand Cash</span></td><td class="d-amt">10,000.00</td></tr>
+    <tr><td><span class="donor-id">E1</span>Donors E1 (Joint)</td><td>—</td><td><span class="method-badge badge-cash">Hand Cash</span></td><td class="d-amt">4,000.00</td></tr>
+    <tr><td><span class="donor-id">E2</span>Donor E2</td><td>—</td><td><span class="method-badge badge-bank">Bank Transfer</span></td><td class="d-amt">2,000.00</td></tr>
+    <tr style="background: var(--cream-deep);">
+      <td colspan="3" style="font-weight:500; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--ink);">Gross Total Collected</td>
+      <td class="d-amt" style="font-size:20px; color: var(--ink);">1,61,481.41</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── BALANCE RECONCILIATION ── -->
+
+  <section>
+    <div class="section-label">Reconciliation</div>
+    <div class="section-title">Final Balance Statement</div>
+
+```
+<div class="balance-box">
+  <div class="balance-item">
+    <div class="b-label">Gross Donations</div>
+    <div class="b-value">৳1,61,481.41</div>
+  </div>
+  <div class="balance-item">
+    <div class="b-label">— Transaction Fees</div>
+    <div class="b-value">৳1,434.49</div>
+  </div>
+  <div class="balance-item">
+    <div class="b-label">= Usable Cash</div>
+    <div class="b-value">৳1,60,046.92</div>
+  </div>
+  <div class="balance-item">
+    <div class="b-label">— Total Spent</div>
+    <div class="b-value">৳1,58,656.50</div>
+  </div>
+  <div class="balance-item highlight">
+    <div class="b-label">= Remaining Balance</div>
+    <div class="b-value">৳1,390.42</div>
+  </div>
+</div>
+
+<p style="font-size:13px; color:var(--ink-soft); margin-top:18px; line-height:1.7;">
+  The remaining balance of <strong>৳1,390.42</strong> has been documented and will serve as the opening carry-forward for Ramadan 2027 (as the prior year's ৳3,135.62 carry-forward served this year). This ensures continuity and reduces the initial funding burden for the next programme.
+</p>
+```
+
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── KEY IMPACTS ── -->
+
+  <section style="padding-bottom: 60px;">
+    <div class="section-label">Impact</div>
+    <div class="section-title">What Your Donations Achieved</div>
+
+```
+<div class="kpi-grid">
+  <div class="kpi-card" style="border-color: var(--green); border-width: 1px;">
+    <div class="kpi-label">People Fed Daily</div>
+    <div class="kpi-value" style="color:var(--green);">50–55<span class="unit">per day</span></div>
+    <div class="kpi-sub">Consistent daily Iftar service throughout Ramadan</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Cost per Person per Day</div>
+    <div class="kpi-value">114<span class="unit">BDT</span></div>
+    <div class="kpi-sub">Efficient, dignified Iftar at ≈ ৳114 per person</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Community Outreach</div>
+    <div class="kpi-value">2<span class="unit">sites</span></div>
+    <div class="kpi-sub">Rajbari Madrasa & Rajshahi distribution events</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Staff Employed</div>
+    <div class="kpi-value">3<span class="unit">people</span></div>
+    <div class="kpi-sub">Chef, cooking assistant, distribution & grocery assistant</div>
+  </div>
+</div>
+```
+
+  </section>
+
+</div><!-- /container -->
+
+<footer>
+  Prepared with transparency &amp; gratitude &nbsp;·&nbsp;
+  Ramadan 1447 / 2026 &nbsp;·&nbsp;
+  <span>جزاكم الله خيراً</span> &nbsp;·&nbsp;
+  All individual names anonymized for privacy
+</footer>
+
+<script>
+const GOLD = '#c9923a';
+const GOLD_L = '#e8b96a';
+const INK = '#1a1208';
+const GREEN = '#2d6a4f';
+const BLUE = '#1a3c78';
+const PURPLE = '#6c3483';
+const CREAM = '#fdf8f0';
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#4a3820';
+
+// 1. Donation by method
+const donCtx = document.getElementById('donationChart').getContext('2d');
+new Chart(donCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['bKash', 'Hand Cash', 'Bank Transfer'],
+    datasets: [{
+      data: [78540, 52135.62, 31805.79],
+      backgroundColor: ['#c0195e', '#2d6a4f', '#1a3c78'],
+      borderColor: CREAM,
+      borderWidth: 3,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 16, font: { size: 12 }, boxWidth: 12 }
+      },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ৳${ctx.parsed.toLocaleString('en-IN', {maximumFractionDigits:0})} (${((ctx.parsed/161481.41)*100).toFixed(1)}%)`
+        }
+      }
+    }
+  }
+});
+
+// 2. Expense breakdown
+const expCtx = document.getElementById('expenseChart').getContext('2d');
+new Chart(expCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Groceries / Bazar', 'Chef Salary', 'Iftar @ Rajshahi', 'Madrasa Iftar', 'Cooking Assistant', 'Distrib. Assistant', 'Transaction Fees'],
+    datasets: [{
+      data: [99646.5, 28000, 11010, 9000, 7000, 4000, 1434.49],
+      backgroundColor: ['#2d6a4f','#c9923a','#1a3c78','#6c3483','#e8b96a','#95a5a6','#e0a020'],
+      borderColor: CREAM,
+      borderWidth: 3,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { padding: 10, font: { size: 11 }, boxWidth: 12 }
+      },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ৳${ctx.parsed.toLocaleString('en-IN', {maximumFractionDigits:0})} (${((ctx.parsed/158656.5)*100).toFixed(1)}%)`
+        }
+      }
+    }
+  }
+});
+
+// 3. Flow bar chart
+const flowCtx = document.getElementById('flowChart').getContext('2d');
+new Chart(flowCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Gross Donations', '− Transaction Fees', '= Usable Cash', '− Total Spent', '= Remaining'],
+    datasets: [{
+      label: 'Amount (BDT)',
+      data: [161481.41, -1434.49, 160046.92, -158656.50, 1390.42],
+      backgroundColor: [
+        '#2d6a4f', '#c0392b', '#c9923a', '#c0392b', '#2d6a4f'
+      ],
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ৳${Math.abs(ctx.parsed.y).toLocaleString('en-IN', {maximumFractionDigits:2})}`
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 12 } } },
+      y: {
+        ticks: {
+          callback: v => '৳' + (Math.abs(v)/1000).toFixed(0) + 'k',
+          font: { size: 11 }
+        },
+        grid: { color: 'rgba(0,0,0,0.06)' }
+      }
+    }
+  }
+});
+
+function toggleGrocery() {
+  const detail = document.getElementById('groceryDetail');
+  const icon = document.getElementById('groceryIcon');
+  const isHidden = detail.style.display === 'none';
+  if (isHidden) {
+    detail.style.display = 'block';
+    detail.style.animation = 'fadeUp 0.3s ease both';
+    icon.style.transform = 'rotate(90deg)';
+  } else {
+    detail.style.display = 'none';
+    icon.style.transform = 'rotate(0deg)';
+  }
+}
+</script>
+
+</body>
+</html>
